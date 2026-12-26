@@ -145,7 +145,7 @@ class Command(BaseCommand):
                 "jabatan": "Wakil Kepala Sekolah Bidang Humas & ISMUBA",
                 "periode": "2022–sekarang",
                 "urutan": 3,
-                "foto": "waka-humas-suryan.jpg",
+                "foto": None,
             },
             {
                 "nama": "Yainuri Setyanto, S.Pd.",
@@ -206,7 +206,7 @@ class Command(BaseCommand):
                     "serta penganugerahan Wisuda Tahfidz tahunan (30 wisudawan pada 2025 dan 29 wisudawan pada 2026)."
                 ),
                 "urutan": 1,
-                "gambar": "tasmi-dikdasmen.jpg",
+                "gambar": "tempat-ibadah-w15.jpg",
             },
             {
                 "slug": "industri-kreatif-digital-dan-muhaska-apparel",
@@ -239,7 +239,7 @@ class Command(BaseCommand):
                     "lolos ke PTN melalui jalur PMDK Kemenkes, SNBP, dan SPAN-PTKIN."
                 ),
                 "urutan": 3,
-                "gambar": "wisuda-2025.jpg",
+                "gambar": "gedung-muhaska-depan.jpg",
             },
             {
                 "slug": "masjid-at-taqwa-dan-pembinaan-karakter",
@@ -300,7 +300,7 @@ class Command(BaseCommand):
                     "taman vertikal botol ramah lingkungan di koridor Lab Biologi, serta budaya bersih-sehat."
                 ),
                 "urutan": 7,
-                "gambar": "green-house.jpg",
+                "gambar": "lingkungan-sekolah.jpg",
             },
             {
                 "slug": "ekstrakurikuler-dan-spmb-beasiswa",
@@ -316,7 +316,7 @@ class Command(BaseCommand):
                     "prestasi nasional, anak yatim piatu, dan penghafal Al-Qur'an > 3 juz."
                 ),
                 "urutan": 8,
-                "gambar": "ekstrakurikuler-fasilitas.jpg",
+                "gambar": "poster-futsal.jpg",
             },
         ]
         for row in rows:
@@ -375,18 +375,18 @@ class Command(BaseCommand):
                 "slug": "juara-2-bulutangkis-ganda-putra-piala-stim-iii-2026",
                 "judul": "Siswa Muhaska Raih Juara 2 Bulutangkis Ganda Putra Piala STIM III 2026",
                 "ringkasan": (
-                    "Pasangan [nama siswa] (X-2) dan [nama siswa] (XI-1) membawa pulang "
+                    "Pasangan ganda putra dari kelas X dan XI membawa pulang "
                     "trofi Juara 2 pada kejuaraan tingkat SMA/SMK sederajat di GOR Cemani."
                 ),
                 "isi": (
                     "Prestasi olahraga kembali ditorehkan siswa SMA Muhammadiyah 2 Surakarta pada akhir "
                     "November 2026. Dalam ajang Piala STIM III Tahun 2026 di GOR Badminton Cemani, pasangan "
-                    "[nama siswa] (kelas X-2) dan [nama siswa] (kelas XI-1) sukses meraih "
+                    "ganda putra MUHASKA dari kelas X dan XI sukses meraih "
                     "Juara 2 kategori Bulutangkis Ganda Putra tingkat SMA/SMK sederajat."
                 ),
                 "tanggal_terbit": _dt(2026, 11, 28, 16, 0),
                 "status_terbit": Berita.StatusChoices.TERBIT,
-                "gambar": "lemari-piala.jpg",
+                "gambar": "etalase-piala.jpg",
             },
             {
                 "slug": "juara-3-lomba-upacara-milad-114-muhammadiyah-dan-108-hw",
@@ -423,20 +423,20 @@ class Command(BaseCommand):
             },
             {
                 "slug": "siswi-muhaska-juara-umum-atletik-muhammadiyah-diy-2026",
-                "judul": "[nama siswa] Sabet 2 Emas & Piala Juara Umum Atletik Pelajar Muhammadiyah",
+                "judul": "Siswi Muhaska Sabet 2 Emas & Piala Juara Umum Atletik Pelajar Muhammadiyah",
                 "ringkasan": (
-                    "Siswi kelas XI-1 meraih emas pada nomor lari 100 meter dan 400 meter putri tingkat "
+                    "Siswi kelas XI meraih emas pada nomor lari 100 meter dan 400 meter putri tingkat "
                     "DIY dan sekitarnya pada Oktober 2026."
                 ),
                 "isi": (
-                    "Atlet kebanggaan MUHASKA, [nama siswa] (kelas XI-1), menorehkan prestasi gemilang "
-                    "dalam Kejuaraan Atletik Pelajar Muhammadiyah se-DIY dan sekitarnya. [nama siswa] menyapu "
+                    "Atlet putri kebanggaan MUHASKA dari kelas XI menorehkan prestasi gemilang "
+                    "dalam Kejuaraan Atletik Pelajar Muhammadiyah se-DIY dan sekitarnya. Ia menyapu "
                     "bersih 2 medali emas di nomor lari 100 m dan 400 m putri sekaligus dinobatkan sebagai "
                     "Juara Umum Putri."
                 ),
                 "tanggal_terbit": _dt(2026, 10, 18, 15, 0),
                 "status_terbit": Berita.StatusChoices.TERBIT,
-                "gambar": "popda-atletik.jpg",
+                "gambar": "etalase-piala.jpg",
             },
             {
                 "slug": "modernisasi-ruang-guru-minggu-ke-14-revitalisasi-2026",
@@ -488,7 +488,7 @@ class Command(BaseCommand):
                 ),
                 "tanggal_terbit": _dt(2026, 5, 6, 16, 0),
                 "status_terbit": Berita.StatusChoices.TERBIT,
-                "gambar": "wisuda-2025.jpg",
+                "gambar": "gukar-2025.jpg",
             },
             {
                 "slug": "realisasi-bos-kinerja-2025-pembelajaran-koding-dan-ai",
@@ -539,7 +539,7 @@ class Command(BaseCommand):
                 ),
                 "tanggal_terbit": _dt(2025, 8, 22, 11, 0),
                 "status_terbit": Berita.StatusChoices.TERBIT,
-                "gambar": "mpls-99-siswa.jpg",
+                "gambar": "spmb-gedung-2027.jpg",
             },
             # 2 berita non-publik (untuk menguji rule A2 & /kelola)
             {
@@ -572,7 +572,7 @@ class Command(BaseCommand):
                 ),
                 "tanggal_terbit": _dt(2027, 2, 20, 10, 0),
                 "status_terbit": Berita.StatusChoices.TERBIT,
-                "gambar": "isascom-iii.jpg",
+                "gambar": "spmb-gedung-2027.jpg",
             },
         ]
         for row in articles:
