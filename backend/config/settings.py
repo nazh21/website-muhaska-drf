@@ -107,6 +107,7 @@ DATABASES = {
     "default": dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=600,
+        conn_health_checks=True,
     )
 }
 
@@ -151,7 +152,9 @@ AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY", "").strip()
 AWS_S3_ENDPOINT_URL = os.environ.get("AWS_S3_ENDPOINT_URL", "").strip() or None
 AWS_S3_REGION_NAME = os.environ.get("AWS_S3_REGION_NAME", "auto").strip()
 AWS_S3_CUSTOM_DOMAIN = os.environ.get("AWS_S3_CUSTOM_DOMAIN", "").strip() or None
-AWS_QUERYSTRING_AUTH = False
+# Bucket privat: API memberi URL bertanda tangan (diabaikan bila memakai custom domain publik)
+AWS_QUERYSTRING_AUTH = True
+AWS_QUERYSTRING_EXPIRE = 24 * 60 * 60
 AWS_DEFAULT_ACL = None
 
 if AWS_STORAGE_BUCKET_NAME:
@@ -165,6 +168,7 @@ if AWS_STORAGE_BUCKET_NAME:
             "region_name": AWS_S3_REGION_NAME,
             "custom_domain": AWS_S3_CUSTOM_DOMAIN,
             "querystring_auth": AWS_QUERYSTRING_AUTH,
+            "querystring_expire": AWS_QUERYSTRING_EXPIRE,
             "default_acl": AWS_DEFAULT_ACL,
             "addressing_style": "path",
             "signature_version": "s3v4",
