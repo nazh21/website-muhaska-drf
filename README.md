@@ -29,7 +29,7 @@ Seluruh konten profil, susunan pimpinan, layanan/program, berita, agenda, anggar
 | Realisasi Dana BOSP Tahap 1 2026, BOSKIN 2025, BOSP Tahap 2 2025 | Dokumen PDF resmi bertanda tangan Kepsek Hj. Sri Darwati & Bendahara Aryani Tri Iswari (`muhaska.sch.id`) | 16 Des 2026 | Dokumen transparansi publik sekolah |
 | Data Program Unggulan, Ekskul, SPMB & Biaya Masuk | `muhaska.sch.id/ppdb/`, Brosur PPDB, `@muhasolo` | 16 Des 2026 | Publikasi resmi sekolah |
 | Dokumentasi Revitalisasi 2025–2026 (Masjid At-Taqwa, Ruang Guru, 3 Kelas) | YouTube resmi `@smamuhammadiyah2surakartao130` (`TknPdNPD2yE`, `8Rd7aminfks`, `jyWEGFxDDD8`) | 16 Des 2026 | Kanal YouTube resmi sekolah |
-| Berita Prestasi & Agenda Kegiatan 2025–2027 | `muhaska.sch.id`, Instagram `@muhasolo`, `muhammadiyahsolo.com` | 16 Des 2026 | Berita resmi; izin tertulis sekolah (`Lampiran B`) diunggah terpisah di Classroom |
+| Berita Prestasi & Agenda Kegiatan 2025–2027 | `muhaska.sch.id`, Instagram `@muhasolo`, `muhammadiyahsolo.com` | 16 Des 2026 | Berita yang sudah dipublikasikan sekolah; foto dan nama siswa **tidak** ditampilkan karena belum ada izin tertulis |
 | Logo Persyarikatan Muhammadiyah (`Muhammadiyah.svg`) | Wikimedia Commons (`File:Muhammadiyah.svg`) | 16 Des 2026 | Dipakai utuh tanpa diubah · Lisensi `CC BY-SA 4.0` |
 
 > **Atribusi Wajib:** Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0. Dokumentasi visual lain bersumber dari portal resmi `muhaska.sch.id`, `@muhasolo`, dan `@smamuhammadiyah2surakartao130`.
@@ -40,12 +40,12 @@ Seluruh konten profil, susunan pimpinan, layanan/program, berita, agenda, anggar
 
 ```mermaid
 flowchart LR
-    U["Pengguna / Browser"] -->|"HTTPS (Next.js SSR & Client)"| FE["Frontend Next.js App Router (frontend/)"]
-    FE -->|"SSR internal: API_INTERNAL_URL / Publik: NEXT_PUBLIC_API_URL + Bearer JWT"| API["Backend Django 6 + DRF 3.18 API (backend/)"]
-    API -->|"ORM / SQL"| DB[("PostgreSQL 17 / Cloud Postgres")]
-    API -->|"Upload & Media"| OBJ[("Volume Media Lokal / Object Storage S3 R2")]
-    U -->|"Akses Gambar Langsung"| OBJ
-    API -->|"/api/docs/ & /admin/"| SW["Swagger UI & Django Admin (WhiteNoise)"]
+    U["Browser pengguna"] -->|"HTTPS · muhaska.cardey.my.id"| FE["Frontend Next.js 16<br/>Vercel (Singapura)"]
+    U -->|"HTTPS · api.muhaska.cardey.my.id<br/>Bearer JWT dari /kelola"| API["API Django 6 + DRF<br/>Vercel (Singapura)"]
+    FE -->|"SSR: GET /api/..."| API
+    API -->|"SQL (TLS)"| DB[("PostgreSQL<br/>Neon")]
+    API -->|"Simpan gambar (S3)"| OBJ[("Object storage privat<br/>Neon")]
+    U -->|"Gambar lewat URL bertanda tangan"| OBJ
 ```
 
 ### Struktur Direktori Monorepo
@@ -144,16 +144,31 @@ docker compose exec api uv run python manage.py createsuperuser
 - Rujukan lengkap variabel ada di [`backend/.env.example`](backend/.env.example) (`SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `CORS_ALLOWED_ORIGINS`, `DATABASE_URL`, kunci `AWS_*` Object Storage) dan [`frontend/.env.example`](frontend/.env.example) (`NEXT_PUBLIC_API_URL`, `API_INTERNAL_URL`).
 - **Keamanan:** File `.env`, rahasia produksi, maupun **akun demo staf untuk penilaian tidak pernah di-commit** ke GitHub (akun demo untuk dosen disampaikan terpisah lewat Google Classroom).
 
-### Konfigurasi Produksi & DNS *(Diisi setelah proses deployment final)*
+### URL Produksi dan Alasan Pemilihan Platform
 
-| Komponen | URL Produksi HTTPS | Platform & Alasan Pemilihan |
+| Komponen | URL / Layanan | Alasan pemilihan |
 |---|---|---|
-| **Frontend (`web`)** | `[Diisi: https://muhaska.<domain>.my.id]` | Next.js hosting (dukungan penuh SSR/App Router & domain kustom HTTPS gratis) |
-| **Backend API & Docs (`api`)** | `[Diisi: https://api.<domain>.my.id]` | Container runtime Django + Gunicorn dari `backend/Dockerfile` (`uv` & WhiteNoise) |
-| **Database (`db`)** | PostgreSQL Cloud | Supabase / Neon (PostgreSQL terkelola dengan TLS bawaan) |
-| **Object Storage (`media/`)** | Permanen S3-Compatible | Cloudflare R2 / Supabase Storage (memastikan gambar unggahan bertahan setelah redeploy) |
+| **Frontend** | https://muhaska.cardey.my.id (cadangan: https://muhaska-web.vercel.app) | Vercel mendukung Next.js App Router dan SSR secara bawaan, serta memberi HTTPS otomatis untuk domain kustom |
+| **Backend API** | https://api.muhaska.cardey.my.id/api/profil/ (cadangan: https://muhaska-api.vercel.app/api/profil/) | Vercel mengenali Django dan `uv.lock` secara bawaan, dan tidak "tidur" seperti Render free. Satu region (Singapura) dengan database |
+| **Swagger UI** | https://api.muhaska.cardey.my.id/api/docs/ (cadangan: https://muhaska-api.vercel.app/api/docs/) | Bagian dari API |
+| **Database** | Neon PostgreSQL (Singapura) | PostgreSQL terkelola dengan TLS dan paket gratis yang cukup untuk tugas ini |
+| **Media** | Neon Object Storage, bucket privat `muhaska-media` | Kompatibel S3 lewat `django-storages`. Gambar unggahan tetap ada setelah redeploy dan disajikan lewat URL bertanda tangan |
 
-| Subdomain / Host | Tipe Record | Target | Status SSL/TLS |
+Root Directory setiap proyek Vercel adalah `frontend/` dan `backend/`. Region dan framework diatur di `vercel.json` masing-masing. Migrasi database dijalankan manual dengan `DATABASE_URL` produksi sebelum deploy yang mengubah skema:
+
+```bash
+cd backend
+uv run python manage.py migrate
+uv run python manage.py seed_data
+vercel deploy --prod
+```
+
+### Domain dan Record DNS
+
+- **Registrar:** Rumahweb Indonesia
+- **Domain:** `cardey.my.id` (terdaftar 9 Desember 2026, berlaku sampai 9 Desember 2027)
+
+| Host | Tipe | Target | Keterangan |
 |---|---|---|---|
-| `muhaska.<domain>.my.id` | `CNAME` / `A` | `[Target DNS platform FE]` | Aktif HTTPS |
-| `api.<domain>.my.id` | `CNAME` / `A` | `[Target DNS platform BE]` | Aktif HTTPS |
+| `muhaska` | `CNAME` | `42a31de5479c00ef.vercel-dns-017.com.` | Frontend, sertifikat TLS otomatis dari Vercel |
+| `api.muhaska` | `CNAME` | `42aef5d85ffcdfa5.vercel-dns-017.com.` | API, sertifikat TLS otomatis dari Vercel |
