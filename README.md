@@ -167,6 +167,7 @@ vercel deploy --prod
 
 - **Registrar:** Rumahweb Indonesia
 - **Domain:** `cardey.my.id` (terdaftar 9 Desember 2026, berlaku sampai 9 Desember 2027)
+- **Pengelola DNS:** Azure DNS (nameserver `ns1-01.azure-dns.com` sampai `ns4-01.azure-dns.info`)
 
 | Host | Tipe | Target | Keterangan |
 |---|---|---|---|
