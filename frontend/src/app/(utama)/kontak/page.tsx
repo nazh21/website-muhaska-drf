@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Kontak & Layanan Informasi",
   description:
-    "Hubungi SMA Muhammadiyah 2 Surakarta (Jl. Yosodipuro No. 95, Surakarta): informasi alamat, telepon, jam layanan sekretariat, dan formulir pesan resmi.",
+    "Hubungi SMA Muhammadiyah 2 Surakarta (Jl. Yosodipuro No. 95, Surakarta): informasi alamat, telepon, jam layanan sekretariat, dan formulir pesan.",
 };
 
 export default async function KontakPage() {

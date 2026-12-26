@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Berita & Pengumuman Sekolah",
   description:
-    "Kumpulan berita resmi, prestasi siswa, laporan realisasi BOSP/BOSKIN, revitalisasi kampus, dan pengumuman SMA Muhammadiyah 2 Surakarta.",
+    "Kumpulan berita, prestasi siswa, laporan realisasi BOSP/BOSKIN, revitalisasi kampus, dan pengumuman SMA Muhammadiyah 2 Surakarta.",
 };
 
 type Props = {
@@ -78,7 +78,7 @@ export default async function BeritaPage({ searchParams }: Props) {
               Berita & Kabar Terkini
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-[#46594f] sm:text-base">
-              Informasi resmi kegiatan siswa, prestasi kejuaraan, revitalisasi
+              Informasi kegiatan siswa, prestasi kejuaraan, revitalisasi
               sarana prasarana, serta transparansi program sekolah.
             </p>
           </div>
