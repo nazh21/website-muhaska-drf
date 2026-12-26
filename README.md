@@ -1,6 +1,6 @@
 # Website Portal SMA Muhammadiyah 2 Surakarta (`MUHASKA`) — TIF1336 Tugas 2
 
-Portal resmi informasi profil sekolah, jajaran pimpinan, program unggulan, berita & prestasi, agenda kegiatan, tautan Muhammadiyah, layanan kontak masyarakat, serta dashboard pengelolaan pengurus (`MUHASKA`) berbasis arsitektur terpisah **Django REST Framework (Backend API)** dan **Next.js App Router (Frontend)**.
+Website tugas kuliah (bukan situs resmi sekolah) yang memuat profil sekolah, jajaran pimpinan, program unggulan, berita & prestasi, agenda kegiatan, tautan Muhammadiyah, layanan kontak masyarakat, serta dashboard pengelolaan pengurus (`MUHASKA`) berbasis arsitektur terpisah **Django REST Framework (Backend API)** dan **Next.js App Router (Frontend)**.
 
 ---
 
