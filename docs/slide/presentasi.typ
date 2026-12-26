@@ -29,7 +29,7 @@
   [API], [Django 6 dan DRF di Vercel], [REST API, Swagger, panel admin],
   [Database], [PostgreSQL di Neon], [Konten, akun, pesan, hitungan throttle],
   [Media], [Object storage S3 di Neon], [Gambar unggahan, bucket privat],
-  [Domain], [cardey.my.id di Rumahweb], [CNAME untuk frontend dan API])
+  [Domain], [cardey.my.id, DNS di Azure], [CNAME untuk frontend dan API])
 #v(.6em) Frontend, API, dan database berada di region Singapura agar jaraknya dekat dengan pengguna.
 #pagebreak()
 = Backend
