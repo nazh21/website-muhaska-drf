@@ -1,7 +1,7 @@
 [project]
 name = "muhaska-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "REST API website SMA Muhammadiyah 2 Surakarta (tugas TIF1336)"
 requires-python = ">=3.12"
 dependencies = [
     "dj-database-url>=2.3",
