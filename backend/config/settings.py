@@ -110,6 +110,14 @@ DATABASES = {
     )
 }
 
+# Cache di database: hitungan throttle dipakai bersama oleh semua worker/instance API
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "django_cache",
+    }
+}
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -158,6 +166,9 @@ if AWS_STORAGE_BUCKET_NAME:
             "custom_domain": AWS_S3_CUSTOM_DOMAIN,
             "querystring_auth": AWS_QUERYSTRING_AUTH,
             "default_acl": AWS_DEFAULT_ACL,
+            "addressing_style": "path",
+            "signature_version": "s3v4",
+            "file_overwrite": False,
             "object_parameters": {"CacheControl": "max-age=86400"},
         },
     }
@@ -173,6 +184,13 @@ STORAGES = {
     },
 }
 
+# Cookie admin hanya lewat HTTPS bila seluruh origin tepercaya memakai https:// (produksi)
+_https_only = bool(CSRF_TRUSTED_ORIGINS) and all(
+    origin.startswith("https://") for origin in CSRF_TRUSTED_ORIGINS
+)
+SESSION_COOKIE_SECURE = _https_only
+CSRF_COOKIE_SECURE = _https_only
+SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 USE_X_FORWARDED_HOST = True
 
@@ -198,7 +216,7 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "API Website SMA Muhammadiyah 2 Surakarta (MUHASKA)",
     "DESCRIPTION": (
-        "REST API TIF1336 untuk portal resmi AUM Pendidikan SMA Muhammadiyah 2 "
+        "REST API tugas kuliah TIF1336 (bukan situs resmi sekolah) untuk SMA Muhammadiyah 2 "
         "Surakarta: profil, pimpinan, layanan/program, berita, agenda, tautan, "
         "pesan kontak, serta endpoint kelola pengurus."
     ),
