@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Beranda — SMA Muhammadiyah 2 Surakarta (MUHASKA)",
   description:
-    "Beranda resmi SMA Muhammadiyah 2 Surakarta (MUHASKA): profil sekolah penggerak akreditasi A, program unggulan Tahfidz & Industri Kreatif Digital, berita terbaru, dan agenda mendatang.",
+    "Beranda website SMA Muhammadiyah 2 Surakarta (MUHASKA): profil sekolah penggerak akreditasi A, program unggulan Tahfidz & Industri Kreatif Digital, berita terbaru, dan agenda mendatang.",
 };
 
 export default async function HomePage() {
