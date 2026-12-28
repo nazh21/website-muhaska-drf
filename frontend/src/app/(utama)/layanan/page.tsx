@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import LinkPending from "@/components/LinkPending";
 import ApiErrorBanner from "@/components/ApiErrorBanner";
 import { fetchLayananList } from "@/lib/api";
 
@@ -65,6 +66,7 @@ export default async function LayananPage() {
                     className="hover:text-[#0b6b3a]"
                   >
                     {item.nama}
+                    <LinkPending />
                   </Link>
                 </h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-[#46594f]">
@@ -76,6 +78,7 @@ export default async function LayananPage() {
                 >
                   Baca detail program
                   <ArrowRight className="h-4 w-4" />
+                  <LinkPending />
                 </Link>
               </div>
             </article>

@@ -10,6 +10,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import LinkPending from "@/components/LinkPending";
 import ApiErrorBanner from "@/components/ApiErrorBanner";
 import {
   fetchAgenda,
@@ -219,6 +220,7 @@ export default async function HomePage() {
                       className="hover:text-[#0b6b3a]"
                     >
                       {item.nama}
+                      <LinkPending />
                     </Link>
                   </h3>
                   <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#46594f]">
@@ -230,6 +232,7 @@ export default async function HomePage() {
                   >
                     Pelajari detail
                     <ArrowRight className="h-4 w-4" />
+                    <LinkPending />
                   </Link>
                 </div>
               </article>
@@ -284,6 +287,7 @@ export default async function HomePage() {
                       className="hover:text-[#0b6b3a]"
                     >
                       {post.judul}
+                      <LinkPending />
                     </Link>
                   </h3>
                   <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#46594f]">
@@ -295,6 +299,7 @@ export default async function HomePage() {
                   >
                     Baca selengkapnya
                     <ArrowRight className="h-4 w-4" />
+                    <LinkPending />
                   </Link>
                 </div>
               </article>

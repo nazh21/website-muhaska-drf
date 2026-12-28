@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import LinkPending from "@/components/LinkPending";
 import ApiErrorBanner from "@/components/ApiErrorBanner";
 import { ApiFetchError, fetchBeritaDetail, fetchBeritaPage } from "@/lib/api";
 import { formatTanggalIndonesia } from "@/lib/format";
@@ -136,6 +137,7 @@ export default async function BeritaDetailPage({ params }: Props) {
                       className="hover:text-[#0b6b3a]"
                     >
                       {other.judul}
+                      <LinkPending />
                     </Link>
                   </h3>
                   <p className="mt-2 line-clamp-2 text-sm text-[#46594f]">

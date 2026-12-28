@@ -2,6 +2,7 @@ import { ArrowRight, Newspaper } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import LinkPending from "@/components/LinkPending";
 import ApiErrorBanner from "@/components/ApiErrorBanner";
 import {
   BeritaPagination,
@@ -122,6 +123,7 @@ export default async function BeritaPage({ searchParams }: Props) {
                         className="hover:text-[#0b6b3a]"
                       >
                         {post.judul}
+                        <LinkPending />
                       </Link>
                     </h2>
                     <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#46594f]">
@@ -133,6 +135,7 @@ export default async function BeritaPage({ searchParams }: Props) {
                     >
                       Baca selengkapnya
                       <ArrowRight className="h-4 w-4" />
+                      <LinkPending />
                     </Link>
                   </div>
                 </article>
