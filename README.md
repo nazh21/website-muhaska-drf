@@ -4,6 +4,8 @@ Website tugas kuliah (bukan situs resmi sekolah) yang memuat profil sekolah, jaj
 
 ---
 
+**Video demo (5 menit 43 detik):** https://drive.google.com/file/d/1wJRBeH2B7mT4oWvxC4qA8_rwBWopc_gA/view
+
 ## 1. Identitas Pengembang & Objek AUM
 
 | Keterangan | Detail |
