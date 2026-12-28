@@ -40,12 +40,15 @@ Seluruh konten profil, susunan pimpinan, layanan/program, berita, agenda, anggar
 
 ```mermaid
 flowchart LR
-    U["Browser pengguna"] -->|"HTTPS · muhaska.cardey.my.id"| FE["Frontend Next.js 16<br/>Vercel (Singapura)"]
-    U -->|"HTTPS · api.muhaska.cardey.my.id<br/>Bearer JWT dari /kelola"| API["API Django 6 + DRF<br/>Vercel (Singapura)"]
-    FE -->|"SSR: GET /api/..."| API
+    U["Browser pengguna"] -->|"HTTPS 443"| C["Caddy<br/>TLS otomatis"]
+    subgraph EC2["Amazon EC2 t3.small (Singapura), Docker Compose"]
+        C -->|"muhaska.cardey.my.id"| FE["Frontend Next.js 16"]
+        C -->|"api.muhaska.cardey.my.id<br/>Bearer JWT dari /kelola"| API["API Django 6 + DRF"]
+        FE -->|"SSR: GET /api/..."| API
+    end
     API -->|"SQL (TLS)"| DB[("PostgreSQL<br/>Neon")]
-    API -->|"Simpan gambar (S3)"| OBJ[("Object storage privat<br/>Neon")]
-    U -->|"Gambar lewat URL bertanda tangan"| OBJ
+    API -->|"Simpan gambar"| S3[("Amazon S3<br/>bucket privat")]
+    U -->|"Gambar lewat URL bertanda tangan"| S3
 ```
 
 ### Struktur Direktori Monorepo
@@ -148,20 +151,24 @@ docker compose exec api uv run python manage.py createsuperuser
 
 | Komponen | URL / Layanan | Alasan pemilihan |
 |---|---|---|
-| **Frontend** | https://muhaska.cardey.my.id (cadangan: https://muhaska-web.vercel.app) | Vercel mendukung Next.js App Router dan SSR secara bawaan, serta memberi HTTPS otomatis untuk domain kustom |
-| **Backend API** | https://api.muhaska.cardey.my.id/api/profil/ (cadangan: https://muhaska-api.vercel.app/api/profil/) | Vercel mengenali Django dan `uv.lock` secara bawaan, dan tidak "tidur" seperti Render free. Satu region (Singapura) dengan database |
-| **Swagger UI** | https://api.muhaska.cardey.my.id/api/docs/ (cadangan: https://muhaska-api.vercel.app/api/docs/) | Bagian dari API |
-| **Database** | Neon PostgreSQL (Singapura) | PostgreSQL terkelola dengan TLS dan paket gratis yang cukup untuk tugas ini |
-| **Media** | Neon Object Storage, bucket privat `muhaska-media` | Kompatibel S3 lewat `django-storages`. Gambar unggahan tetap ada setelah redeploy dan disajikan lewat URL bertanda tangan |
+| **Frontend** | https://muhaska.cardey.my.id | Berjalan di EC2 akun AWS sendiri dengan `frontend/Dockerfile` yang sama seperti di lokal |
+| **Backend API** | https://api.muhaska.cardey.my.id/api/profil/ | Berjalan di EC2 yang sama dengan `backend/Dockerfile`; tidak "tidur" seperti layanan gratis serverless |
+| **Swagger UI** | https://api.muhaska.cardey.my.id/api/docs/ | Bagian dari API |
+| **HTTPS** | Caddy di EC2 | Sertifikat Let's Encrypt diterbitkan dan diperpanjang otomatis |
+| **Database** | Neon PostgreSQL (Singapura) | PostgreSQL terkelola dengan TLS, satu region dengan server |
+| **Media** | Amazon S3, bucket privat `muhaska-media-854401990327` | Gambar tetap ada setelah redeploy, disajikan lewat URL bertanda tangan. Aplikasi memakai pengguna IAM yang hanya boleh mengakses bucket ini |
+| **Cadangan** | https://muhaska-web.vercel.app dan https://muhaska-api.vercel.app | Deploy sebelumnya di Vercel, dipakai kalau EC2 bermasalah (memakai database yang sama, gambar di object storage Neon) |
 
-Root Directory setiap proyek Vercel adalah `frontend/` dan `backend/`. Region dan framework diatur di `vercel.json` masing-masing. Migrasi database dijalankan manual dengan `DATABASE_URL` produksi sebelum deploy yang mengubah skema:
+### Cara Deploy ke EC2
+
+Berkas deploy ada di [`deploy/aws/`](deploy/aws). Server: Ubuntu 24.04 dengan Docker, port `80`/`443` terbuka, SSH hanya dari jaringan pengembang. Rahasia disimpan di `deploy/aws/.env` pada server (tidak di-commit), berisi variabel backend ditambah `SITE_HOST` dan `API_HOST`.
 
 ```bash
-cd backend
-uv run python manage.py migrate
-uv run python manage.py seed_data
-vercel deploy --prod
+# di server, dari folder repo
+docker compose -f deploy/aws/compose.yaml --env-file deploy/aws/.env up -d --build
 ```
+
+Migrasi database berjalan otomatis saat container API dijalankan.
 
 ### Domain dan Record DNS
 
@@ -171,5 +178,5 @@ vercel deploy --prod
 
 | Host | Tipe | Target | Keterangan |
 |---|---|---|---|
-| `muhaska` | `CNAME` | `42a31de5479c00ef.vercel-dns-017.com.` | Frontend, sertifikat TLS otomatis dari Vercel |
-| `api.muhaska` | `CNAME` | `42aef5d85ffcdfa5.vercel-dns-017.com.` | API, sertifikat TLS otomatis dari Vercel |
+| `muhaska` | `A` | `52.76.206.133` | Frontend, Elastic IP milik EC2, TLS dari Caddy |
+| `api.muhaska` | `A` | `52.76.206.133` | API, Elastic IP yang sama, TLS dari Caddy |
