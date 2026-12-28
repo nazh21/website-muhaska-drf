@@ -25,12 +25,12 @@
 = Arsitektur
 #table(columns: (auto, 1fr, 1fr), align: left,
   [*Bagian*], [*Teknologi dan layanan*], [*Tugasnya*],
-  [Frontend], [Next.js 16 di Vercel], [Merender halaman di server, dashboard di browser],
-  [API], [Django 6 dan DRF di Vercel], [REST API, Swagger, panel admin],
+  [Frontend], [Next.js 16 di Amazon EC2], [Merender halaman di server, dashboard di browser],
+  [API], [Django 6 dan DRF di Amazon EC2], [REST API, Swagger, panel admin],
   [Database], [PostgreSQL di Neon], [Konten, akun, pesan, hitungan throttle],
-  [Media], [Object storage S3 di Neon], [Gambar unggahan, bucket privat],
-  [Domain], [cardey.my.id, DNS di Azure], [CNAME untuk frontend dan API])
-#v(.6em) Frontend, API, dan database berada di region Singapura agar jaraknya dekat dengan pengguna.
+  [Media], [Amazon S3], [Gambar unggahan, bucket privat],
+  [Domain], [cardey.my.id, DNS di Azure], [Record A ke Elastic IP, HTTPS oleh Caddy])
+#v(.6em) Server, gambar, dan database berada di region Singapura agar jaraknya dekat dengan pengguna.
 #pagebreak()
 = Backend
 - Tujuh model, ViewSet dan Router, serializer dengan validasi per field
