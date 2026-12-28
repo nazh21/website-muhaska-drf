@@ -56,7 +56,6 @@ flowchart LR
 .
 ├── backend/              # Proyek Django 6.1 + DRF 3.18 + uv (pyproject.toml, uv.lock, Dockerfile)
 ├── frontend/             # Proyek Next.js 16 App Router + TypeScript + Tailwind v4 (Dockerfile)
-├── research/             # Dokumentasi riset data riil MUHASKA & arsip spesifikasi tugas
 ├── .github/workflows/    # GitHub Actions CI: uv test backend + pnpm lint & build frontend
 ├── compose.yaml          # Orkestrasi db (postgres:17), api (Gunicorn non-root), web (port 3000)
 └── README.md
@@ -180,3 +179,7 @@ Migrasi database berjalan otomatis saat container API dijalankan.
 |---|---|---|---|
 | `muhaska` | `A` | `52.76.206.133` | Frontend, Elastic IP milik EC2, TLS dari Caddy |
 | `api.muhaska` | `A` | `52.76.206.133` | API, Elastic IP yang sama, TLS dari Caddy |
+
+---
+
+**Catatan repo publik:** berkas riset mentah (`research/`: foto dan dokumen sekolah) tidak disertakan karena memuat wajah dan nama siswa yang belum berizin tertulis. Sumber setiap data tercantum pada tabel sumber data di atas.
