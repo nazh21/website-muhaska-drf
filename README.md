@@ -11,7 +11,7 @@ Website tugas kuliah (bukan situs resmi sekolah) yang memuat profil sekolah, jaj
 | Keterangan | Detail |
 |---|---|
 | **Mata Kuliah** | Pemrograman Web berbasis Framework (`TIF1336`) — Tugas 2 |
-| **Mahasiswa** | Kurniawan Candra Mahardika (`NIM: L200240210`) |
+| **Mahasiswa** | 1. Kurniawan Candra Mahardika (`NIM: L200240210`)<br>2. Nabil Zhafif Al Rasyad (`NIM: L200240221`) |
 | **Objek AUM** | **SMA Muhammadiyah 2 Surakarta (`MUHASKA`)** |
 | **Jenis** | AUM Pendidikan (`NPSN: 20327981` · `NSS: 302036105008`) |
 | **Wilayah** | Jl. Yosodipuro No. 95, Kel. Mangkubumen, Kec. Banjarsari, Kota Surakarta, Jawa Tengah 57139 |
