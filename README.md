@@ -155,10 +155,10 @@ docker compose exec api uv run python manage.py createsuperuser
 | **Frontend** | https://muhaska.cardey.my.id | Berjalan di EC2 akun AWS sendiri dengan `frontend/Dockerfile` yang sama seperti di lokal |
 | **Backend API** | https://api.muhaska.cardey.my.id/api/profil/ | Berjalan di EC2 yang sama dengan `backend/Dockerfile`; tidak "tidur" seperti layanan gratis serverless |
 | **Swagger UI** | https://api.muhaska.cardey.my.id/api/docs/ | Bagian dari API |
-| **HTTPS** | Caddy di EC2 | Sertifikat Let's Encrypt diterbitkan dan diperpanjang otomatis |
+| **HTTPS** | Caddy di EC2 | Sertifikat kedua domain utama (`muhaska.cardey.my.id` dan `api.muhaska.cardey.my.id`) diterbitkan **Let's Encrypt** dan diperpanjang otomatis. Sertifikat AWS (ACM) tidak dipakai: akun AWS gratis tidak mengizinkan sertifikatnya diekspor ke EC2 |
 | **Database** | Neon PostgreSQL (Singapura) | PostgreSQL terkelola dengan TLS, satu region dengan server |
 | **Media** | Amazon S3, bucket privat `muhaska-media-854401990327` | Gambar tetap ada setelah redeploy, disajikan lewat URL bertanda tangan. Aplikasi memakai pengguna IAM yang hanya boleh mengakses bucket ini |
-| **Cadangan** | https://muhaska-web.vercel.app dan https://muhaska-api.vercel.app | Deploy sebelumnya di Vercel, dipakai kalau EC2 bermasalah (memakai database yang sama, gambar di object storage Neon) |
+| **Cadangan** | https://muhaska-web.vercel.app dan https://muhaska-api.vercel.app | Deploy sebelumnya di Vercel, dipakai kalau EC2 bermasalah (memakai database yang sama, gambar di object storage Neon). Alamat `*.vercel.app` ini memakai sertifikat **Google Trust Services** bawaan Vercel, dan bukan URL utama penilaian |
 
 ### Cara Deploy ke EC2
 
